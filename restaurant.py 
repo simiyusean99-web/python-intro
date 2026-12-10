@@ -1,0 +1,70 @@
+
+
+class Restaurant:
+    def __init__(self, name):
+        self.name = name
+        self.menu_items = {}      
+        self.book_table = []       
+    def add_item_to_menu(self, item, price):
+        self.menu_items[item] = price
+
+   
+    def book_tables(self, customer_name, table_number, time):
+        for booking in self.book_table:
+            if booking["table"] == table_number and booking["time"] == time:
+                print(f"Table {table_number} is already booked at {time}.")
+                return False
+        self.book_table.append(
+            {"customer": customer_name, "table": table_number, "time": time}
+        )
+        return True
+
+    
+    def customer_order(self, table_number, item, quantity=1):
+        if item not in self.menu_items:
+            print(f"Sorry, '{item}' is not on the menu.")
+            return False
+        self.customer_orders.append({
+            "table": table_number,
+            "item": item,
+            "quantity": quantity,
+            "cost": self.menu_items[item] * quantity,
+        })
+        return True
+
+    def print_menu(self):
+        print(f"\n--- {self.name} Menu ---")
+        for item, price in self.menu_items.items():
+            print(f"{item:<20} ${price:.2f}")
+
+    def print_reservations(self):
+        print("\n--- Table Reservations ---")
+        for b in self.book_table:
+            print(f"Table {b['table']} | {b['customer']} | {b['time']}")
+
+    def print_orders(self):
+        print("\n--- Customer Orders ---")
+        for o in self.customer_orders:
+            print(f"Table {o['table']} | {o['quantity']} x {o['item']} | ${o['cost']:.2f}")
+
+
+
+    restaurant = Restaurant("Mama's Kitchen")
+
+    restaurant.add_item_to_menu("Pilau", 8.50)
+    restaurant.add_item_to_menu("Nyama Choma", 12.00)
+    restaurant.add_item_to_menu("Chapati", 1.50)
+    restaurant.add_item_to_menu("Passion Juice", 2.00)
+
+    restaurant.book_tables("Alice", 1, "7:00 PM")
+    restaurant.book_tables("Brian", 2, "7:30 PM")
+    restaurant.book_tables("Carol", 1, "7:00 PM")   
+
+    restaurant.customer_order(1, "Pilau", 2)
+    restaurant.customer_order(1, "Passion Juice", 2)
+    restaurant.customer_order(2, "Nyama Choma")
+    restaurant.customer_order(2, "Pizza")          
+
+    restaurant.print_menu()
+    restaurant.print_reservations()
+    restaurant.print_orders()
